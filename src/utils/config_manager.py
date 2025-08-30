@@ -20,13 +20,13 @@ class ConfigManager:
             "DEVICE_ID": None,
             "NETWORK": {
                 # "OTA_VERSION_URL": "https://api.tenclass.net/xiaozhi/ota/",
-                "OTA_VERSION_URL": "http://20.6.10.193:8002/xiaozhi/ota/",	
+                "OTA_VERSION_URL": "http://143.64.225.93:8002/xiaozhi/ota/",	
                 "WEBSOCKET_URL": None,
                 "WEBSOCKET_ACCESS_TOKEN": None,
                 "MQTT_INFO": None,
                 "ACTIVATION_VERSION": "v2",  # 可选值: v1, v2
                 # "AUTHORIZATION_URL": "https://xiaozhi.me/",
-                "AUTHORIZATION_URL": "http://20.6.10.193:8001/",
+                "AUTHORIZATION_URL": "http://143.64.225.93:8001/",
             },
         },
         "WAKE_WORD_OPTIONS": {
@@ -45,8 +45,8 @@ class ConfigManager:
             "frame_height": 480,
             "fps": 30,
             "Local_VL_url": "https://open.bigmodel.cn/api/paas/v4/",
-            "VLapi_key": "",
-            "models": "glm-4v-plus",
+            "VLapi_key": "53c4232c500f4af0a64723d9cfda5bbf.PdHKGvbRhjzP6T65",
+            "models": "glm-4v-flash",
         },
         "SHORTCUTS": {
             "ENABLED": True,
