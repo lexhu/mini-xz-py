@@ -7,15 +7,16 @@ import threading
 import time
 import typing as _t  # noqa: F401
 from typing import Set
+from loguru import logger
 
 from src.constants.constants import AbortReason, DeviceState, ListeningMode
 from src.display import gui_display
 from src.mcp.mcp_server import McpServer
-from src.protocols.mqtt_protocol import MqttProtocol
+#from src.protocols.mqtt_protocol import MqttProtocol
 from src.protocols.websocket_protocol import WebsocketProtocol
 from src.utils.common_utils import handle_verification_code
 from src.utils.config_manager import ConfigManager
-from src.utils.logging_config import get_logger
+
 from src.utils.opus_loader import setup_opus
 
 # 检查是否为 macOS 系统
@@ -50,7 +51,7 @@ else:
 
 setup_opus()
 
-logger = get_logger(__name__)
+#logger = get_logger(__name__)
 
 try:
     import opuslib  # noqa: F401
@@ -182,16 +183,12 @@ class Application:
 
         logger.debug("Application实例初始化完成")
 
-    async def run(self, **kwargs):
+    async def run(self):
         """
         启动应用程序.
         """
-        logger.info("启动应用程序，参数: %s", kwargs)
 
-        mode = kwargs.get("mode", "gui")
-        protocol = kwargs.get("protocol", "websocket")
-
-        return await self._run_application_core(protocol, mode)
+        return await self._run_application_core()
 
     def _initialize_async_objects(self):
         """
@@ -222,7 +219,7 @@ class Application:
         self._incoming_audio_idle_event = asyncio.Event()
         self._incoming_audio_idle_event.set()
 
-    async def _run_application_core(self, protocol: str, mode: str):
+    async def _run_application_core(self):
         """
         应用程序核心运行逻辑.
         """
@@ -236,16 +233,13 @@ class Application:
             self._initialize_async_objects()
 
             # 初始化组件
-            await self._initialize_components(mode, protocol)
+            await self._initialize_components()
 
             # 启动核心任务
             await self._start_core_tasks()
 
             # 启动显示界面
-            if mode == "gui":
-                await self._start_gui_display()
-            else:
-                await self._start_cli_display()
+            await self._start_gui_display()
 
             logger.info("应用程序已启动，按Ctrl+C退出")
 
@@ -264,14 +258,14 @@ class Application:
             except Exception as e:
                 logger.error(f"关闭应用程序时出错: {e}")
 
-    async def _initialize_components(self, mode: str, protocol: str):
+    async def _initialize_components(self):
         """
         初始化应用程序组件.
         """
         logger.info("正在初始化应用程序组件...")
 
         # 设置显示类型（必须在设备状态设置之前）
-        self._set_display_type(mode)
+        self._set_display_type()
 
         # 初始化MCP服务器
         self._initialize_mcp_server()
@@ -286,7 +280,7 @@ class Application:
         await self._initialize_audio()
 
         # 设置协议
-        self._set_protocol_type(protocol)
+        self._set_protocol_type()
 
         # 初始化唤醒词检测
         await self._initialize_wake_word_detector()
@@ -428,30 +422,21 @@ class Application:
             and self.listening_mode == ListeningMode.REALTIME
         )
 
-    def _set_protocol_type(self, protocol_type: str):
+    def _set_protocol_type(self):
         """
         设置协议类型.
         """
-        logger.debug("设置协议类型: %s", protocol_type)
-        if protocol_type == "mqtt":
-            self.protocol = MqttProtocol(asyncio.get_running_loop())
-        else:
-            self.protocol = WebsocketProtocol()
+        logger.debug("设置协议类型")
+        self.protocol = WebsocketProtocol()
 
-    def _set_display_type(self, mode: str):
+    def _set_display_type(self):
         """
         设置显示界面类型.
         """
-        logger.debug("设置显示界面类型: %s", mode)
+        logger.debug("设置显示界面类型")
 
-        if mode == "gui":
-            self.display = gui_display.GuiDisplay()
-            self._setup_gui_callbacks()
-        else:
-            from src.display.cli_display import CliDisplay
-
-            self.display = CliDisplay()
-            self._setup_cli_callbacks()
+        self.display = gui_display.GuiDisplay()
+        self._setup_gui_callbacks()
 
     def _create_async_callback(self, coro_func, *args):
         """

@@ -7,6 +7,7 @@ import asyncio
 import json
 from pathlib import Path
 from typing import Dict
+from loguru import logger
 
 from src.constants.system import InitializationStage
 from src.core.ota import Ota
@@ -14,7 +15,7 @@ from src.utils.config_manager import ConfigManager
 from src.utils.device_fingerprint import DeviceFingerprint
 from src.utils.logging_config import get_logger
 
-logger = get_logger(__name__)
+#logger = get_logger(__name__)
 
 
 class SystemInitializer:
