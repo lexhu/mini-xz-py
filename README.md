@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <p align="center" class="trendshift">
   <a href="https://trendshift.io/repositories/14130" target="_blank">
     <img src="https://trendshift.io/api/badge/repositories/14130" alt="Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
@@ -305,3 +306,6 @@ python main.py --protocol mqtt       # MQTT协议
 ## 许可证
 
 [MIT License](LICENSE)
+=======
+# xz-py
+>>>>>>> origin/main
