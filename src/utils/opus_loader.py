@@ -7,11 +7,7 @@ import sys
 from enum import Enum
 from pathlib import Path
 from typing import List, Tuple, Union, cast
-
-# 获取日志记录器
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 # 平台常量定义

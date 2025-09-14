@@ -7,11 +7,11 @@ import asyncio
 import json
 from typing import Any, Dict
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .utils import get_system_scanner
 
-logger = get_logger(__name__)
+
 
 
 async def scan_installed_applications(args: Dict[str, Any]) -> str:

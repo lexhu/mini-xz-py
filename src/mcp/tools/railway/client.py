@@ -11,11 +11,11 @@ from urllib.parse import urlencode
 import aiohttp
 from dateutil import tz
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .models import SeatPrice, StationInfo, TrainTicket, TransferTicket
 
-logger = get_logger(__name__)
+
 
 
 class Railway12306Client:

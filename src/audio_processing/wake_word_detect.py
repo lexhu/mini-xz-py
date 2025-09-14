@@ -8,10 +8,9 @@ import sherpa_onnx
 
 from src.constants.constants import AudioConfig
 from src.utils.config_manager import ConfigManager
-from src.utils.logging_config import get_logger
+from loguru import logger
 from src.utils.resource_finder import resource_finder
 
-logger = get_logger(__name__)
 
 
 class WakeWordDetector:

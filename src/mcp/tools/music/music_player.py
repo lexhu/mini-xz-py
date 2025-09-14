@@ -14,7 +14,7 @@ import pygame
 import requests
 
 from src.constants.constants import AudioConfig
-from src.utils.logging_config import get_logger
+from loguru import logger
 from src.utils.resource_finder import get_user_cache_dir
 
 # 尝试导入音乐元数据库
@@ -26,7 +26,7 @@ try:
 except ImportError:
     MUTAGEN_AVAILABLE = False
 
-logger = get_logger(__name__)
+
 
 
 class MusicMetadata:

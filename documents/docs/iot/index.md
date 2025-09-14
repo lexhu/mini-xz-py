@@ -577,12 +577,12 @@ class MyDevice(Thing):
 **使用统一的日志系统：**
 
 ```python
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 class MyDevice(Thing):
     def __init__(self):
         super().__init__("MyDevice", "我的设备")
-        self.logger = get_logger(self.__class__.__name__)
+        self.logger = logger
     
     async def my_method(self, params):
         self.logger.info("方法被调用")

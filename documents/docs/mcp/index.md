@@ -328,8 +328,7 @@ await mcp_server.call_tool("self.bazi.analyze_marriage_compatibility", {
 
 ### 日志系统
 ```python
-from src.utils.logging_config import get_logger
-logger = get_logger(__name__)
+from loguru import logger
 
 logger.info("工具执行开始")
 logger.error("执行失败", exc_info=True)

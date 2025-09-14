@@ -13,9 +13,6 @@ from src.constants.system import InitializationStage
 from src.core.ota import Ota
 from src.utils.config_manager import ConfigManager
 from src.utils.device_fingerprint import DeviceFingerprint
-from src.utils.logging_config import get_logger
-
-#logger = get_logger(__name__)
 
 
 class SystemInitializer:
@@ -304,11 +301,8 @@ class SystemInitializer:
         """
         return self.activation_status
 
-    async def handle_activation_process(self, mode: str = "gui") -> Dict:
+    async def handle_activation_process(self) -> Dict:
         """处理激活流程，根据需要创建激活界面.
-
-        Args:
-            mode: 界面模式，"gui"或"cli"
 
         Returns:
             Dict: 激活结果
@@ -323,12 +317,8 @@ class SystemInitializer:
                 "device_fingerprint": self.device_fingerprint,
                 "config_manager": self.config_manager,
             }
+        return await self._run_gui_activation()
 
-        # 需要激活界面，根据模式创建
-        if mode == "gui":
-            return await self._run_gui_activation()
-        else:
-            return await self._run_cli_activation()
 
     async def _run_gui_activation(self) -> Dict:
         """运行GUI激活流程.
@@ -378,27 +368,27 @@ class SystemInitializer:
             logger.error(f"GUI激活流程异常: {e}", exc_info=True)
             return {"is_activated": False, "error": str(e)}
 
-    async def _run_cli_activation(self) -> Dict:
-        """运行CLI激活流程.
+    # async def _run_cli_activation(self) -> Dict:
+    #     """运行CLI激活流程.
 
-        Returns:
-            Dict: 激活结果
-        """
-        try:
-            from src.views.activation.cli_activation import CLIActivation
+    #     Returns:
+    #         Dict: 激活结果
+    #     """
+    #     try:
+    #         from src.views.activation.cli_activation import CLIActivation
 
-            # 创建CLI激活处理器
-            cli_activation = CLIActivation(self)
+    #         # 创建CLI激活处理器
+    #         cli_activation = CLIActivation(self)
 
-            # 运行激活流程
-            activation_success = await cli_activation.run_activation_process()
+    #         # 运行激活流程
+    #         activation_success = await cli_activation.run_activation_process()
 
-            return {
-                "is_activated": activation_success,
-                "device_fingerprint": self.device_fingerprint,
-                "config_manager": self.config_manager,
-            }
+    #         return {
+    #             "is_activated": activation_success,
+    #             "device_fingerprint": self.device_fingerprint,
+    #             "config_manager": self.config_manager,
+    #         }
 
-        except Exception as e:
-            logger.error(f"CLI激活流程异常: {e}", exc_info=True)
-            return {"is_activated": False, "error": str(e)}
+    #     except Exception as e:
+    #         logger.error(f"CLI激活流程异常: {e}", exc_info=True)
+    #         return {"is_activated": False, "error": str(e)}

@@ -12,12 +12,12 @@ from PyQt5.QtWidgets import QApplication
 
 from src.core.system_initializer import SystemInitializer
 from src.utils.device_activator import DeviceActivator
-from src.utils.logging_config import get_logger
+
 
 from ..base.async_mixins import AsyncMixin, AsyncSignalEmitter
 from ..base.base_window import BaseWindow
 
-logger = get_logger(__name__)
+from loguru import logger
 
 
 class ActivationWindow(BaseWindow, AsyncMixin):

@@ -1,9 +1,7 @@
 import json
 
 from src.constants.constants import AbortReason, ListeningMode
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 class Protocol:

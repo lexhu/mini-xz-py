@@ -14,7 +14,7 @@ from PyQt5.QtWidgets import (
 )
 
 from src.utils.config_manager import ConfigManager
-from src.utils.logging_config import get_logger
+from loguru import logger
 from src.utils.resource_finder import get_project_root, resource_finder
 from src.views.settings.components.shortcuts_settings import ShortcutsSettingsWidget
 
@@ -26,7 +26,7 @@ class SettingsWindow(QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.logger = get_logger(__name__)
+        self.logger = logger
         self.config_manager = ConfigManager.get_instance()
 
         # UI控件

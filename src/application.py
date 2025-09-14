@@ -51,7 +51,6 @@ else:
 
 setup_opus()
 
-#logger = get_logger(__name__)
 
 try:
     import opuslib  # noqa: F401
@@ -249,7 +248,7 @@ class Application:
             return 0
 
         except Exception as e:
-            logger.error(f"启动应用程序失败: {e}", exc_info=True)
+            logger.error(f"启动应用程序失败: {e}")
             return 1
         finally:
             # 确保应用程序正确关闭

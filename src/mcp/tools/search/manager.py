@@ -4,12 +4,12 @@
 
 from typing import List
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .client import SearchClient
 from .models import SearchQuery, SearchResult, SearchSession
 
-logger = get_logger(__name__)
+
 
 
 class SearchManager:

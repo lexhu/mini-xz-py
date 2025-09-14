@@ -7,11 +7,11 @@ import asyncio
 import json
 from typing import Any, Dict
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .device_status import get_device_status
 
-logger = get_logger(__name__)
+
 
 
 async def get_system_status(args: Dict[str, Any]) -> str:

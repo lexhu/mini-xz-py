@@ -5,11 +5,11 @@
 import json
 from typing import Any, Dict
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .manager import get_recipe_manager
 
-logger = get_logger(__name__)
+
 
 
 async def get_all_recipes(args: Dict[str, Any]) -> str:

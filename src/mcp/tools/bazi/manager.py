@@ -2,9 +2,7 @@
 八字命理管理器 负责八字分析和命理计算的核心功能。
 """
 
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 class BaziManager:

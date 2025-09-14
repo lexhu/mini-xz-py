@@ -8,11 +8,11 @@ import json
 import platform
 from typing import Any, Dict, List
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .utils import AppMatcher
 
-logger = get_logger(__name__)
+
 
 
 async def kill_application(args: Dict[str, Any]) -> bool:

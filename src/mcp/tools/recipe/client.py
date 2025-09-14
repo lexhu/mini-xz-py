@@ -7,11 +7,11 @@ from typing import List, Optional
 
 import aiohttp
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .models import PaginatedResult, Recipe
 
-logger = get_logger(__name__)
+
 
 
 class RecipeClient:

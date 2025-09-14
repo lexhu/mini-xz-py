@@ -5,9 +5,7 @@ from typing import Any, Dict
 
 from src.iot.thing import Parameter, Thing
 from src.iot.thing_manager import ThingManager
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 class CountdownTimer(Thing):

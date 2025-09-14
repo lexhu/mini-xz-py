@@ -8,9 +8,7 @@ from src.application import Application
 from src.constants.constants import DeviceState
 from src.iot.thing import Thing
 from src.iot.things.CameraVL import VL
-from src.utils.logging_config import get_logger
-
-logger = get_logger("Camera")
+from loguru import logger
 
 
 class Camera(Thing):

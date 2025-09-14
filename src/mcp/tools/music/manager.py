@@ -5,11 +5,11 @@
 
 from typing import Any, Dict
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .music_player import get_music_player_instance
 
-logger = get_logger(__name__)
+
 
 
 class MusicToolsManager:

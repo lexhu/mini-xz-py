@@ -7,7 +7,7 @@ import aiohttp
 from src.constants.system import SystemConstants
 from src.utils.config_manager import ConfigManager
 from src.utils.device_fingerprint import DeviceFingerprint
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 
 class Ota:
@@ -15,7 +15,7 @@ class Ota:
     _lock = asyncio.Lock()
 
     def __init__(self):
-        self.logger = get_logger(__name__)
+        self.logger = logger
         self.config = ConfigManager.get_instance()
         self.device_fingerprint = DeviceFingerprint.get_instance()
         self.mac_addr = None

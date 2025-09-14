@@ -7,7 +7,7 @@ import re
 from datetime import datetime, timedelta
 from typing import Any, Dict, List
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .client import get_railway_client
 from .tools import (
@@ -21,7 +21,7 @@ from .tools import (
     query_transfer_tickets,
 )
 
-logger = get_logger(__name__)
+
 
 
 class RailwayToolsManager:

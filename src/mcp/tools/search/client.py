@@ -9,11 +9,11 @@ from urllib.parse import urlencode
 import aiohttp
 from bs4 import BeautifulSoup
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .models import SearchQuery, SearchResult
 
-logger = get_logger(__name__)
+
 
 
 class SearchClient:

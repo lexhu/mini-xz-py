@@ -9,9 +9,7 @@ from typing import Any, Dict
 
 import psutil
 
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 def get_device_status() -> Dict[str, Any]:

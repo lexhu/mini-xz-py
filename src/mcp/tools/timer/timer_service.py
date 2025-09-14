@@ -9,9 +9,7 @@ from asyncio import Task
 from datetime import datetime, timedelta
 from typing import Any, Dict, Optional
 
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 class TimerService:

@@ -8,9 +8,7 @@ import subprocess
 from pathlib import Path
 from typing import Dict, List
 
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 def scan_installed_applications() -> List[Dict[str, str]]:

@@ -8,9 +8,7 @@ import sounddevice as sd
 
 from libs.webrtc_apm import WebRTCAudioProcessing, create_default_config
 from src.constants.constants import AudioConfig
-from src.utils.logging_config import get_logger
-
-logger = get_logger(__name__)
+from loguru import logger
 
 
 class AECProcessor:

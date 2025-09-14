@@ -4,12 +4,12 @@
 
 import random
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .client import RecipeClient
 from .models import PaginatedResult, RecipeSession
 
-logger = get_logger(__name__)
+
 
 
 class RecipeManager:

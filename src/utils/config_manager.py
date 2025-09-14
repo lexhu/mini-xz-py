@@ -2,10 +2,10 @@ import json
 import uuid
 from typing import Any, Dict
 
-from src.utils.logging_config import get_logger
 from src.utils.resource_finder import resource_finder
 
-logger = get_logger(__name__)
+from loguru import logger
+
 
 
 class ConfigManager:

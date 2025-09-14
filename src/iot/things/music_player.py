@@ -10,10 +10,10 @@ import requests
 
 from src.constants.constants import AudioConfig
 from src.iot.thing import Parameter, Thing, ValueType
-from src.utils.logging_config import get_logger
+
 from src.utils.resource_finder import get_project_root
 
-logger = get_logger(__name__)
+from loguru import logger
 
 
 class MusicPlayer(Thing):

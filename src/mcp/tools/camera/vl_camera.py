@@ -8,11 +8,11 @@ import cv2
 from openai import OpenAI
 
 from src.utils.config_manager import ConfigManager
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .base_camera import BaseCamera
 
-logger = get_logger(__name__)
+
 
 
 class VLCamera(BaseCamera):

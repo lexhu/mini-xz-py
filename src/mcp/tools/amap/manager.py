@@ -5,7 +5,7 @@
 
 from typing import Any, Dict
 
-from src.utils.logging_config import get_logger
+from loguru import logger
 
 from .tools import (
     maps_around_search,
@@ -20,7 +20,6 @@ from .tools import (
     maps_weather,
 )
 
-logger = get_logger(__name__)
 
 
 class AmapToolsManager:
