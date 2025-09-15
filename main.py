@@ -2,28 +2,28 @@ import asyncio
 import sys
 
 import qasync
+from loguru import logger
 from PyQt5.QtWidgets import QApplication
 
 from src.application import Application
 
-
-from loguru import logger
-
-logger.configure(handlers=[
-    {
-        "sink": sys.stdout,
-        "format": "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>",
-        "level": "DEBUG",
-    },
-    {
-        "sink": "logs/app_{time:YYYY-MM-DD}.log",
-        "format": "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
-        "level": "DEBUG",
-        "rotation": "00:00",  # 每天轮换
-        "retention": "30 days",  # 保留30天
-        "compression": "zip",  # 压缩旧日志
-    }
-])
+logger.configure(
+    handlers=[
+        {
+            "sink": sys.stdout,
+            "format": "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>",
+            "level": "DEBUG",
+        },
+        {
+            "sink": "logs/app_{time:YYYY-MM-DD}.log",
+            "format": "{time:YYYY-MM-DD HH:mm:ss} | {level: <8} | {name}:{function}:{line} - {message}",
+            "level": "DEBUG",
+            "rotation": "00:00",  # 每天轮换
+            "retention": "30 days",  # 保留30天
+            "compression": "zip",  # 压缩旧日志
+        },
+    ]
+)
 
 
 async def handle_activation() -> bool:
@@ -62,9 +62,7 @@ async def main():
             return  # graceful exit, avoids running the application
 
         with loop:
-            exit_code = loop.run_until_complete(
-                Application.get_instance().run()
-            )
+            exit_code = loop.run_until_complete(Application.get_instance().run())
 
         sys.exit(exit_code)
 

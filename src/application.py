@@ -7,18 +7,17 @@ import threading
 import time
 import typing as _t  # noqa: F401
 from typing import Set
+
 from loguru import logger
 
 from src.constants.constants import AbortReason, DeviceState, ListeningMode
 from src.mcp.mcp_server import McpServer
-#from src.protocols.mqtt_protocol import MqttProtocol
+
+# from src.protocols.mqtt_protocol import MqttProtocol
 from src.protocols.websocket_protocol import WebsocketProtocol
 from src.utils.common_utils import handle_verification_code
 from src.utils.config_manager import ConfigManager
-
 from src.utils.opus_loader import setup_opus
-
-logger = get_logger(__name__)
 
 # 检查是否为 macOS 系统
 if platform.system() == "Darwin":
@@ -36,7 +35,7 @@ if platform.system() == "Darwin":
         app = Application.get_instance()
         if not app:
             sys.exit(0)
-        
+
         # 使用app的主循环，更稳定且跨线程安全
         loop = app._main_loop
         if loop and not loop.is_closed():
@@ -50,7 +49,7 @@ if platform.system() == "Darwin":
                 except Exception as e:
                     print(f"创建shutdown任务失败: {e}")
                     sys.exit(0)
-            
+
             loop.call_soon_threadsafe(create_shutdown_task)
         else:
             # 主循环未就绪或已关闭，直接退出
@@ -65,10 +64,6 @@ else:
 
 setup_opus()
 
-<<<<<<< HEAD
-
-=======
->>>>>>> refs/remotes/origin/main
 try:
     import opuslib  # noqa: F401
 except Exception as e:
@@ -400,7 +395,7 @@ class Application:
         try:
             if not self.running or not self.protocol:
                 return
-            
+
             # 并发限制，避免任务风暴
             async def _send():
                 async with self._send_audio_semaphore:
@@ -417,7 +412,7 @@ class Application:
         try:
             if not self.running or not self.audio_codec:
                 return
-            
+
             # 音频数据处理需要实时性，限制并发，避免任务风暴
             async def _write():
                 async with self._audio_write_semaphore:
@@ -451,20 +446,10 @@ class Application:
         """
         logger.debug("设置显示界面类型")
 
-<<<<<<< HEAD
-        self.display = gui_display.GuiDisplay()
-        self._setup_gui_callbacks()
-=======
-        if mode == "gui":
-            from src.display.gui_display import GuiDisplay
-            self.display = GuiDisplay()
-            self._setup_gui_callbacks()
-        else:
-            from src.display.cli_display import CliDisplay
+        from src.display.gui_display import GuiDisplay
 
-            self.display = CliDisplay()
-            self._setup_cli_callbacks()
->>>>>>> refs/remotes/origin/main
+        self.display = GuiDisplay()
+        self._setup_gui_callbacks()
 
     def _create_async_callback(self, coro_func, *args):
         """
@@ -489,12 +474,12 @@ class Application:
         try:
             if not self.running:
                 return
-            
+
             async def _execute():
                 await coro_func(*args)
-            
+
             task = asyncio.create_task(_execute())
-            
+
             def _on_done(t):
                 if not t.cancelled() and t.exception():
                     logger.error(f"GUI回调任务异常: {t.exception()}", exc_info=True)
@@ -848,11 +833,11 @@ class Application:
         try:
             if not self.running or not self.display:
                 return
-            
+
             # 创建后台任务更新显示，避免阻塞
             async def _update():
                 await update_func(*args)
-            
+
             self._create_background_task(_update(), "显示更新")
         except Exception as e:
             logger.error(f"调度显示更新失败: {e}", exc_info=True)
@@ -1453,11 +1438,9 @@ class Application:
             if not self.protocol or not self._main_loop:
                 logger.warning("协议未初始化或事件循环不可用，丢弃MCP消息")
                 return
-            
+
             # 使用call_soon_threadsafe安全地调度到主事件循环
-            self._main_loop.call_soon_threadsafe(
-                self._schedule_mcp_send, msg
-            )
+            self._main_loop.call_soon_threadsafe(self._schedule_mcp_send, msg)
             # 确保异步回调快速返回
             await asyncio.sleep(0)
         except Exception as e:
@@ -1470,11 +1453,11 @@ class Application:
         try:
             if not self.running or not self.protocol:
                 return
-            
+
             # 创建后台任务发送MCP消息，避免阻塞
             async def _send():
                 await self.protocol.send_mcp_message(msg)
-            
+
             self._create_background_task(_send(), "发送MCP消息")
         except Exception as e:
             logger.error(f"调度MCP消息发送失败: {e}", exc_info=True)
@@ -1537,4 +1520,5 @@ class Application:
             else:
                 logger.warning("快捷键管理器初始化失败")
         except Exception as e:
+            logger.error(f"初始化快捷键管理器失败: {e}", exc_info=True)
             logger.error(f"初始化快捷键管理器失败: {e}", exc_info=True)
